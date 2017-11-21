@@ -10,7 +10,6 @@
 *.swp
 .DS_Store
 .idea
-.vscode
 /dist
 /docker-build
 /mac-build
@@ -42,3 +41,4 @@ web/pgAdmin/**/static/js/generated
 web/pgadmin/**/static/css/generated/
 web/webpack/.cache
 web/webpack/references
+config.bat
