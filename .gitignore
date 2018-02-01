@@ -10,7 +10,6 @@
 *.swp
 .DS_Store
 .idea
-.vscode
 /dist
 /docker-build
 /mac-build
@@ -39,3 +38,4 @@ web/config_local.py
 web/regression/test_config.json
 node_modules/
 web/pgAdmin/static/js/generated
+config.bat
