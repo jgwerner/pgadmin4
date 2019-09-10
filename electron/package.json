@@ -1,14 +1,14 @@
 {
   "name": "pgAdmin",
-  "version": "4.10.0",
+  "version": "4.9.0",
   "description": "pgAdmin is the most popular and feature rich Open Source administration and development platform for PostgreSQL, the most advanced Open Source database in the world.",
   "main": "src/index.js",
   "repository": "git.postgresql.org",
   "author": "pgAdmin Hackers",
   "license": "PostgreSQL",
   "scripts": {
-    "start": "yarn run electron .",
-    "start:dev": "cross-env NODE_ENV=dev yarn run electron .",
+    "start": "node init && yarn run electron .",
+    "start:dev": "node init && cross-env NODE_ENV=dev yarn run electron .",
     "package": "",
     "make": "",
     "publish": "",
@@ -18,7 +18,7 @@
     "dist:windows": "electron-builder --win --x64",
     "linter": "yarn eslint --no-eslintrc -c .eslintrc.js --ext .js .",
     "copy-folder:nix": "cp -r ../web web && find web | grep .pyc$ | xargs -I '{}' rm '{}'",
-    "build:nix": "yarn copy-folder:nix && yarn bundle-app-js",
+    "build:nix": "node init && yarn copy-folder:nix && yarn bundle-app-js",
     "test": "yarn lint && cross-env ENV=TEST yarn mocha"
   },
   "keywords": [
@@ -34,6 +34,10 @@
     "appId": "org.postgresql.pgadmin",
     "productName": "pgAdmin",
     "asar": false,
+    "publish": {
+      "provider": "generic",
+      "url": ""
+    },
     "mac": {
       "category": "public.app-category.developer-tools",
       "target": [
@@ -43,13 +47,7 @@
     },
     "nsis": {
       "perMachine": true
-    },
-    "publish": [
-      {
-        "provider": "generic",
-        "url": "http://0.0.0.0:8000/"
-      }
-    ]
+    }
   },
   "dependencies": {
     "axios": "^0.18.0",

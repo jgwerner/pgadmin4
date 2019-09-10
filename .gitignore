@@ -9,7 +9,6 @@
 *.swp
 .DS_Store
 .idea
-.vscode
 /dist
 /deb-build
 /deps
@@ -33,3 +32,4 @@ web/pgadmin/static/js/generated
 web/yarn-error.log
 /web/cacert.pem
 venv
+config.bat
